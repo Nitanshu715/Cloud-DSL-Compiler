@@ -1,0 +1,18 @@
+# Files excluded from the packaged .vsix extension
+
+# Source TypeScript (compiled JS is included)
+src/**
+tsconfig.json
+
+# Development files
+node_modules/**
+.vscode/**
+.vscode-test/**
+*.vsix
+
+# Build artifacts we don't need in the package
+out/**.js.map
+
+# Docs / meta
+**/*.md
+.gitignore
