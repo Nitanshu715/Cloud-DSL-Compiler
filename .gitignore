@@ -1,31 +1,50 @@
-# Node modules
+# =========================
+# Node / VS Code Extension
+# =========================
 node_modules/
-
-# Build outputs
 out/
 dist/
+
+# =========================
+# Java / Maven
+# =========================
 target/
+*.class
+*.jar
+*.war
 
+# =========================
 # Logs
+# =========================
 *.log
+hs_err_pid*
 
-# OS files
+# =========================
+# OS Files
+# =========================
 .DS_Store
 Thumbs.db
 
-# VS Code debug files
+# =========================
+# VS Code
+# =========================
 .vscode/
 
-# Generated outputs (IMPORTANT)
+# =========================
+# Generated Outputs
+# =========================
 output/
 my-output/
 sample-output/
 
-# Java compiled
-*.class
-
-# Env files
+# =========================
+# Env / Secrets
+# =========================
 .env
+.env.*
 
-# Temporary files
+# =========================
+# Temp / Misc
+# =========================
 *.tmp
+*.swp
