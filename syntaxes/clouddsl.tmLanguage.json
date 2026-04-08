@@ -1,0 +1,64 @@
+{
+  "name": "CloudDSL",
+  "scopeName": "source.clouddsl",
+  "fileTypes": ["dsl"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#app-declaration" },
+    { "include": "#directive" },
+    { "include": "#string" },
+    { "include": "#number" },
+    { "include": "#cloud-value" },
+    { "include": "#container-value" },
+    { "include": "#identifier" }
+  ],
+  "repository": {
+
+    "comment": {
+      "name":  "comment.line.number-sign.clouddsl",
+      "match": "#.*$"
+    },
+
+    "app-declaration": {
+      "match": "^(app)\\s+([a-zA-Z][a-zA-Z0-9_\\-]*)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.app.clouddsl" },
+        "2": { "name": "entity.name.function.app.clouddsl" }
+      }
+    },
+
+    "directive": {
+      "name":  "keyword.other.directive.clouddsl",
+      "match": "\\b(cloud|container|replicas|expose|env|volume|health|scale)\\b"
+    },
+
+    "cloud-value": {
+      "name":  "support.constant.cloud.clouddsl",
+      "match": "\\b(aws|azure|gcp)\\b"
+    },
+
+    "container-value": {
+      "name":  "support.type.container.clouddsl",
+      "match": "\\b(node|python|java|go|ruby|php|nginx|alpine)\\b"
+    },
+
+    "string": {
+      "name":   "string.quoted.double.clouddsl",
+      "begin":  "\"",
+      "end":    "\"",
+      "patterns": [
+        { "name": "constant.character.escape.clouddsl", "match": "\\\\." }
+      ]
+    },
+
+    "number": {
+      "name":  "constant.numeric.integer.clouddsl",
+      "match": "\\b[0-9]+\\b"
+    },
+
+    "identifier": {
+      "name":  "variable.other.identifier.clouddsl",
+      "match": "\\b[a-zA-Z][a-zA-Z0-9_\\-]*\\b"
+    }
+  }
+}

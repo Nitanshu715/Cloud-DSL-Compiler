@@ -1,0 +1,86 @@
+{
+  "CloudDSL App Block": {
+    "prefix": "app",
+    "description": "Define a new CloudDSL app deployment block",
+    "body": [
+      "app ${1:appName}",
+      "  cloud ${2|aws,azure,gcp|}",
+      "  container ${3|node,python,java,go,ruby,php,nginx,alpine|}",
+      "  replicas ${4:2}",
+      "  expose ${5:8080}",
+      "  health \"${6:/health}\"",
+      "$0"
+    ]
+  },
+
+  "CloudDSL Full App": {
+    "prefix": "appfull",
+    "description": "Full CloudDSL app block with all directives",
+    "body": [
+      "app ${1:appName}",
+      "  cloud ${2|aws,azure,gcp|}",
+      "  container ${3|node,python,java,go,ruby,php,nginx,alpine|}",
+      "  replicas ${4:2}",
+      "  expose ${5:8080}",
+      "  env ${6:NODE_ENV} \"${7:production}\"",
+      "  health \"${8:/health}\"",
+      "  volume \"${9:/data}\"",
+      "  scale ${10:2} ${11:10}",
+      "$0"
+    ]
+  },
+
+  "CloudDSL Env Var": {
+    "prefix": "env",
+    "description": "Add an environment variable directive",
+    "body": ["env ${1:KEY} \"${2:value}\""]
+  },
+
+  "CloudDSL Volume": {
+    "prefix": "volume",
+    "description": "Add a volume mount directive",
+    "body": ["volume \"${1:/data}\""]
+  },
+
+  "CloudDSL Scale": {
+    "prefix": "scale",
+    "description": "Add an autoscale directive",
+    "body": ["scale ${1:2} ${2:10}"]
+  },
+
+  "CloudDSL Comment Header": {
+    "prefix": "header",
+    "description": "Insert a comment header block",
+    "body": [
+      "# ─────────────────────────────────────────────────────────",
+      "# ${1:Description}",
+      "# ─────────────────────────────────────────────────────────",
+      "$0"
+    ]
+  },
+
+  "CloudDSL Multi-App Stack": {
+    "prefix": "stack",
+    "description": "Full-stack multi-app CloudDSL template",
+    "body": [
+      "# ── Frontend ──────────────────────────────────────────────",
+      "app frontend",
+      "  cloud ${1|aws,azure,gcp|}",
+      "  container nginx",
+      "  replicas 2",
+      "  expose 80",
+      "  health \"/index.html\"",
+      "",
+      "# ── Backend API ───────────────────────────────────────────",
+      "app backend",
+      "  cloud ${1|}",
+      "  container ${2|node,python,java,go|}",
+      "  replicas 3",
+      "  expose ${3:5000}",
+      "  env NODE_ENV \"production\"",
+      "  health \"/api/health\"",
+      "  scale 3 12",
+      "$0"
+    ]
+  }
+}

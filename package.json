@@ -1,0 +1,132 @@
+{
+  "name": "cloudc-dsl",
+  "displayName": "CloudDSL Compiler",
+  "description": "Syntax highlighting, snippets, diagnostics and one-click compilation for the CloudDSL language",
+  "version": "1.0.0",
+  "publisher": "nitanshu-tak",
+  "icon": "images/icon.png",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages", "Snippets", "Other"],
+  "keywords": ["clouddsl", "cloud", "docker", "kubernetes", "compiler", "dsl"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nitanshutakupes/cloudc"
+  },
+  "activationEvents": ["onLanguage:clouddsl"],
+  "main": "./out/extension.js",
+  "contributes": {
+
+    "languages": [{
+      "id": "clouddsl",
+      "aliases": ["CloudDSL", "clouddsl"],
+      "extensions": [".dsl"],
+      "configuration": "./language-configuration.json",
+      "icon": {
+        "light": "./images/icon.png",
+        "dark":  "./images/icon.png"
+      }
+    }],
+
+    "grammars": [{
+      "language": "clouddsl",
+      "scopeName": "source.clouddsl",
+      "path": "./syntaxes/clouddsl.tmLanguage.json"
+    }],
+
+    "snippets": [{
+      "language": "clouddsl",
+      "path": "./snippets/clouddsl.json"
+    }],
+
+    "commands": [
+      {
+        "command": "cloudc.compile",
+        "title": "CloudDSL: Compile (All Targets)",
+        "icon": "$(play)"
+      },
+      {
+        "command": "cloudc.compileDockerfile",
+        "title": "CloudDSL: Compile → Dockerfile"
+      },
+      {
+        "command": "cloudc.compileK8s",
+        "title": "CloudDSL: Compile → Kubernetes YAML"
+      },
+      {
+        "command": "cloudc.compileAws",
+        "title": "CloudDSL: Compile → AWS Script"
+      },
+      {
+        "command": "cloudc.showAst",
+        "title": "CloudDSL: Show AST / Debug"
+      }
+    ],
+
+    "menus": {
+      "editor/title": [{
+        "when": "resourceExtname == .dsl",
+        "command": "cloudc.compile",
+        "group": "navigation"
+      }],
+      "editor/context": [
+        { "when": "resourceExtname == .dsl", "command": "cloudc.compile",           "group": "cloudc@1" },
+        { "when": "resourceExtname == .dsl", "command": "cloudc.compileDockerfile", "group": "cloudc@2" },
+        { "when": "resourceExtname == .dsl", "command": "cloudc.compileK8s",        "group": "cloudc@3" },
+        { "when": "resourceExtname == .dsl", "command": "cloudc.compileAws",        "group": "cloudc@4" },
+        { "when": "resourceExtname == .dsl", "command": "cloudc.showAst",           "group": "cloudc@5" }
+      ]
+    },
+
+    "keybindings": [{
+      "command": "cloudc.compile",
+      "key":     "ctrl+shift+b",
+      "when":    "resourceExtname == .dsl"
+    }],
+
+    "configuration": {
+      "title": "CloudDSL Compiler",
+      "properties": {
+        "cloudc.jarPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to cloudc.jar. Leave empty to use bundled compiler."
+        },
+        "cloudc.outputDir": {
+          "type": "string",
+          "default": "./output",
+          "description": "Directory where compiled output files are written."
+        },
+        "cloudc.defaultTarget": {
+          "type": "string",
+          "default": "all",
+          "enum": ["all", "dockerfile", "k8s", "aws"],
+          "description": "Default compilation target."
+        },
+        "cloudc.autoCompileOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically compile .dsl files on save."
+        },
+        "cloudc.showOptimizerNotes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show optimizer notes in the Problems panel."
+        }
+      }
+    }
+  },
+
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile":           "tsc -p ./",
+    "watch":             "tsc -watch -p ./",
+    "package":           "vsce package"
+  },
+
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node":   "^20.0.0",
+    "typescript":    "^5.3.0",
+    "@vscode/vsce":  "^2.22.0"
+  }
+}
